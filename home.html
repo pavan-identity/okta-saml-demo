@@ -306,7 +306,39 @@
       fetch("/api/user")
         .then((res) => res.json())
         .then((user) => {
-          console.log(user);
+          console.log("User Data:", user);
+
+          // Find values from Okta response
+          const username =
+            user.nameID || user.email || user.username || "Unknown";
+
+          const firstName = user.firstName || user.firstname || "";
+
+          const lastName = user.lastName || user.lastname || "";
+
+          const email = user.email || user.nameID || "";
+
+          // Update page
+          document.getElementById("welcome").innerHTML =
+            "Welcome, " +
+            (firstName ? firstName + " " + lastName : username) +
+            " 👋";
+
+          document.getElementById("username").innerText = username;
+          document.getElementById("email").innerText = email;
+          document.getElementById("firstname").innerText = firstName;
+          document.getElementById("lastname").innerText = lastName;
+
+          // Avatar initials
+          let initials = "";
+
+          if (firstName) initials += firstName.charAt(0).toUpperCase();
+
+          if (lastName) initials += lastName.charAt(0).toUpperCase();
+
+          if (!initials) initials = username.substring(0, 2).toUpperCase();
+
+          document.getElementById("avatar").innerText = initials;
         })
         .catch((err) => console.error(err));
     </script>
