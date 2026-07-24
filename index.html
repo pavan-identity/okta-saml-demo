@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAML Demo Application</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#f5f7fa,#dfe9f3);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .login-card{
+            width:420px;
+            background:#fff;
+            padding:45px;
+            border-radius:15px;
+            text-align:center;
+            box-shadow:0 15px 40px rgba(0,0,0,.15);
+        }
+
+        .logo{
+            width:70px;
+            margin-bottom:20px;
+        }
+
+        h1{
+            color:#222;
+            margin-bottom:10px;
+            font-size:28px;
+        }
+
+        .subtitle{
+            color:#666;
+            margin-bottom:35px;
+            font-size:15px;
+        }
+
+        .login-btn{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:8px;
+            background:#007dc1;
+            color:#fff;
+            font-size:17px;
+            cursor:pointer;
+            transition:.3s;
+            font-weight:600;
+        }
+
+        .login-btn:hover{
+            background:#005f92;
+            transform:translateY(-2px);
+        }
+
+        .footer{
+            margin-top:35px;
+            color:#888;
+            font-size:13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <!-- Optional Logo -->
+    <img src="https://www.okta.com/themes/custom/okta_www_theme/images/logos/Okta_Logotype_BrightBlue_Medium.svg"
+         class="logo"
+         alt="Okta">
+
+    <h1>SAML Demo Application</h1>
+
+    <p class="subtitle">
+        Enterprise Single Sign-On using Okta
+    </p>
+
+    <button class="login-btn" onclick="login()">
+        Login with Okta
+    </button>
+
+    <div class="footer">
+        Powered by Okta SAML Authentication
+    </div>
+
+</div>
+
+<script>
+
+function login(){
+    // Replace with your backend SAML login endpoint
+    window.location.href="/login";
+}
+
+</script>
+
+</body>
+</html>
