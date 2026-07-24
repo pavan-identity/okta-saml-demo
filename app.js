@@ -137,7 +137,15 @@ app.get("/home", (req, res) => {
 
   res.sendFile(path.join(__dirname, "home.html"));
 });
+app.get("/api/user", (req, res) => {
+  if (!req.isAuthenticated()) {
+    return res.status(401).json({
+      error: "Not authenticated",
+    });
+  }
 
+  res.json(req.user);
+});
 // Logout
 app.get("/logout", (req, res) => {
   req.logout(() => {
