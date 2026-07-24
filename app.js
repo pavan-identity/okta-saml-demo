@@ -5,8 +5,16 @@ const SamlStrategy = require("passport-saml").Strategy;
 const path = require("path");
 
 const app = express();
+app.set("trust proxy", 1);
+app.use(express.urlencoded({ extended: true }));
 const PORT = process.env.PORT || 3000;
-
+app.use((req, res, next) => {
+  console.log("================================");
+  console.log(req.method, req.url);
+  console.log("Body:", Object.keys(req.body || {}));
+  console.log("================================");
+  next();
+});
 // =========================
 // Session Configuration
 // =========================
@@ -94,15 +102,32 @@ app.get(
 );
 
 // SAML Callback
-app.post(
-  "/login/callback",
-  passport.authenticate("saml", {
-    failureRedirect: "/",
-  }),
-  (req, res) => {
-    res.redirect("/home");
-  },
-);
+app.post("/login/callback", (req, res, next) => {
+  console.log("Callback reached");
+  console.log(req.body);
+
+  passport.authenticate("saml", (err, user, info) => {
+    if (err) {
+      console.error("SAML Error:", err);
+      return res.status(500).send(err.message);
+    }
+
+    if (!user) {
+      console.error("Authentication Failed:", info);
+      return res.status(401).send(info);
+    }
+
+    req.logIn(user, (err) => {
+      if (err) {
+        console.error(err);
+        return res.status(500).send(err.message);
+      }
+
+      console.log("Login Success");
+      res.redirect("/home");
+    });
+  })(req, res, next);
+});
 
 // Home Page
 app.get("/home", (req, res) => {
