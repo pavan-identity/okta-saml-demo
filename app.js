@@ -147,10 +147,14 @@ app.get("/api/user", (req, res) => {
   res.json(req.user);
 });
 // Logout
-app.get("/logout", (req, res) => {
-  req.logout(() => {
+app.get("/logout", (req, res, next) => {
+  req.logout(function (err) {
+    if (err) return next(err);
+
     req.session.destroy(() => {
-      res.redirect("/");
+      res.clearCookie("connect.sid");
+
+      res.redirect("https://trial-5540833.okta.com/login/signout");
     });
   });
 });

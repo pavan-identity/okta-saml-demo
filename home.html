@@ -37,12 +37,11 @@
       .logout-btn {
         background: white;
         color: #007dc1;
-        border: none;
         padding: 10px 20px;
         border-radius: 6px;
-        cursor: pointer;
+        text-decoration: none;
         font-weight: 600;
-        transition: 0.3s;
+        display: inline-block;
       }
 
       .logout-btn:hover {
@@ -196,7 +195,7 @@
     <header class="header">
       <h2>SAML Demo Application</h2>
 
-      <button class="logout-btn">Logout</button>
+      <a href="/logout" class="logout-btn">Logout</a>
     </header>
 
     <div class="container">
