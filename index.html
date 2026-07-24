@@ -38,17 +38,31 @@
       .logo {
         width: 80px;
         height: 80px;
-        margin: 0 auto 20px;
+
+        margin: 0 auto 25px;
+
         border-radius: 50%;
+
         background: #007dc1;
+
         display: flex;
-        align-items: center;
+
         justify-content: center;
+
+        align-items: center;
+
         font-size: 40px;
+
         color: white;
-        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+
+        transition: 0.35s;
       }
 
+      .logo:hover {
+        transform: rotate(10deg) scale(1.08);
+      }
       h1 {
         color: #222;
         margin-bottom: 10px;
@@ -75,14 +89,52 @@
       }
 
       .login-btn:hover {
-        background: #005f92;
-        transform: translateY(-2px);
+        background: #0068a5;
+
+        transform: translateY(-3px) scale(1.02);
+
+        box-shadow: 0 10px 20px rgba(0, 125, 193, 0.35);
       }
 
       .footer {
         margin-top: 35px;
-        color: #888;
+
+        color: #777;
+
         font-size: 13px;
+
+        line-height: 1.7;
+      }
+
+      .version {
+        color: #007dc1;
+
+        font-weight: 600;
+      }
+
+      .copyright {
+        color: #999;
+
+        font-size: 12px;
+      }
+      /* ============================= */
+      /* Animation */
+      /* ============================= */
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(25px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .login-card {
+        animation: fadeIn 0.8s ease;
       }
     </style>
   </head>
@@ -98,7 +150,19 @@
 
       <button class="login-btn" onclick="login()">Login with Okta</button>
 
-      <div class="footer">Powered by Okta SAML Authentication</div>
+      <div class="footer">
+        Powered by Okta SAML Authentication
+
+        <br /><br />
+
+        <span class="version"> Version 1.0 </span>
+
+        <br /><br />
+
+        <span class="copyright">
+          © 2026 Pavan Kumar • IAM Portfolio Project
+        </span>
+      </div>
     </div>
 
     <script>
