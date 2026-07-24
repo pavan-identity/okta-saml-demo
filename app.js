@@ -153,8 +153,7 @@ app.get("/logout", (req, res, next) => {
 
     req.session.destroy(() => {
       res.clearCookie("connect.sid");
-
-      res.redirect("https://trial-5540833.okta.com/login/signout");
+      res.redirect("/");
     });
   });
 });
